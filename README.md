@@ -18,3 +18,8 @@ Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv
 
 ## Status
 Work in progress. Modeling is next.
+
+## Data notes and limitations
+- Columns recorded after the earthquake (e.g. `condition_post_eq`) were excluded to avoid data leakage.
+- 304 buildings with a recorded height of 99 ft were removed: 98.4% of them were Grade 5, suggesting 99 is a code for collapsed buildings rather than a real height.
+- Age 999 (3,144 buildings) was treated as missing and filled with the training-set median.
