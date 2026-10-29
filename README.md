@@ -23,3 +23,11 @@ Work in progress. Modeling is next.
 - Columns recorded after the earthquake (e.g. `condition_post_eq`) were excluded to avoid data leakage.
 - 304 buildings with a recorded height of 99 ft were removed: 98.4% of them were Grade 5, suggesting 99 is a code for collapsed buildings rather than a real height.
 - Age 999 (3,144 buildings) was treated as missing and filled with the training-set median.
+
+## Results so far
+| Model | Accuracy | Macro-F1 |
+|---|---|---|
+| Baseline (always Grade 5) | 0.362 | 0.106 |
+| Decision tree (max_depth=8) | 0.466 | 0.365 |
+
+The tree predicts Grades 1, 4 and 5 reasonably but rarely identifies Grades 2 and 3 (recall about 6% and 5%).
