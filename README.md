@@ -3,7 +3,7 @@
 Analysis of the 2015 Gorkha earthquake building survey (about 762,000 buildings in 11 districts), with the goal of understanding and predicting building damage.
 
 ## Data
-Kaggle: "Earthquake Magnitude, Damage and Impact" by arashnic.
+Kaggle: "Earthquake Magnitude, Damage and Impact" .
 Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv` and place them in a `data/` folder (not included in this repo because of file size).
 
 ## Key findings so far (exploratory analysis)
@@ -15,6 +15,7 @@ Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv
 
 ## Project structure
 - `Notebooks/01_eda.ipynb`: exploratory data analysis
+- 'Notebooks/02_modeling.ipynb:modeling
 
 ## Status
 Work in progress. Modeling is next.
