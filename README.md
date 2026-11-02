@@ -15,7 +15,7 @@ Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv
 
 ## Project structure
 - `Notebooks/01_eda.ipynb`: exploratory data analysis
-- 'Notebooks/02_modeling.ipynb:modeling
+- Notebooks/02_modeling.ipynb:modeling
 
 ## Status
 Work in progress. Modeling is next.
