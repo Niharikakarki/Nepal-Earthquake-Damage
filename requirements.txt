@@ -1,0 +1,6 @@
+pandas==3.0.3
+numpy==2.4.6
+scikit-learn==1.8.0
+matplotlib==3.11.0
+shap==0.51.0
+jupyter
