@@ -3,7 +3,7 @@
 Analysis of the 2015 Gorkha earthquake building survey (about 762,000 buildings in 11 districts): what made buildings fail, and how well can damage be predicted from pre-earthquake building features?
 
 ## Data
-Kaggle: "Earthquake Magnitude, Damage and Impact" by arashnic.
+Kaggle: "Earthquake Magnitude, Damage and Impact".
 Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv` and place them in a `data/` folder (not included in this repo because of file size).
 
 ## How to run
