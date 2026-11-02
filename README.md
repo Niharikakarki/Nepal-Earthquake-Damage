@@ -54,17 +54,21 @@ Download `csv_building_structure.csv` and `ward_vdcmun_district_name_mapping.csv
 - Columns recorded after the earthquake were excluded to avoid data leakage.
 
 ## Results
-| Model | Accuracy | Macro-F1 |
-|---|---|---|
-| Baseline (always Grade 5) | 0.362 | 0.106 |
-| Decision tree (max_depth=8) | 0.466 | 0.365 |
-| Random Forest (100 trees, max_depth=12) | 0.486 | 0.375 |
-| Random Forest, class-weighted | 0.479 | 0.437 |
+| Model | Accuracy | Macro-F1 | Within 1 grade | Avg error (grades) |
+|---|---|---|---|---|
+| Baseline (always Grade 5) | 0.362 | 0.106 | 0.603 | 1.357 |
+| Decision tree (max_depth=8) | 0.466 | 0.365 | 0.819 | 0.779 |
+| Random Forest (100 trees, max_depth=12) | 0.486 | 0.375 | 0.795 | 0.796 |
+| Random Forest, class-weighted | 0.479 | 0.437 | 0.836 | 0.741 |
+| **Random Forest, class-weighted and tuned** | **0.505** | **0.468** | **0.842** | **0.705** |
 
-Class weights traded about 1 point of accuracy for about 6 points of macro-F1, and raised recall on Grades 2, 3 and 4 (Grade 2: 5% to 21%). Grades 2 and 3 remain the hardest to identify.
+- Damage grades are an ordered scale, so besides accuracy I report how often a prediction is within one grade of the truth, and the average size of the error.
+- Class weights traded about 1 point of accuracy for about 6 points of macro-F1 and raised recall on Grades 2, 3 and 4.
+- Settings (max_depth=20, min_samples_leaf=1) were chosen on a validation split taken from the training data, so the test set was used only once for the final score.
+- Grades 2 and 3 remain the hardest to identify (recall 0.261 and 0.342 for the tuned model).
 
 ## What drives the predictions
-District was the most important feature (about a third of total importance), followed by building materials and foundation type. Construction-related features together made up more than half. Age, floors, height and area added little once construction type was known.
+District was the most important feature (about a third of total importance), followed by building materials and foundation type. Construction-related features together made up more than half. Age, floors, height and area added little once construction type was known.Feature importance and SHAP were computed on the class-weighted forest (before tuning).
 
 ![Feature importance](figures/feature_importance.png)
 
@@ -79,6 +83,7 @@ SHAP analysis (300 test buildings, predicting Grade 5) shows direction: being in
 - The dataset has no information on ground shaking. District probably acts as a stand-in for it, so the model reflects where this earthquake hit hardest and would not transfer to a different earthquake.
 - Feature importance and SHAP describe what the model uses, not what causes damage.
 - Models were compared on the same test set; SHAP was computed on a sample of 300 buildings.
+- Several models were compared on the same test set, which can make the best one look slightly better than it would on new data.
 
 ## Project structure
 - `Notebooks/01_eda.ipynb`: exploratory data analysis
